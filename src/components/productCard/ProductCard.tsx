@@ -135,7 +135,7 @@ export function ProductCard({ product }: Props) {
                 onClick={() => setBulkVisible(true)}
                 type="button"
               >
-                +Massa
+                +Vários 
               </button>
             </div>
           </div>

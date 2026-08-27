@@ -1,25 +1,79 @@
+import { useState } from 'react'
 
-import { getDateInfo } from './utils'
+import {
+  CloseMarketModal,
+  Header,
+  NewItemBottomSheet,
+  ProductCard,
+} from './components'
+import { useProductsStore } from './stores'
+import { Summary } from './summary'
 
 function App() {
-  const { weekday, day, monthName, year } = getDateInfo()
+  const products = useProductsStore((state) => state.products)
+  const [sheetVisible, setSheetVisible] = useState(false)
+  const [closeDayVisible, setCloseDayVisible] = useState(false)
+  const [showSummary, setShowSummary] = useState(false)
+
+  const noProducts = products.length === 0
+
+  const handleCloseDay = () => {
+    setCloseDayVisible(false)
+    setShowSummary(true)
+  }
+
+  if (showSummary) {
+    return <Summary onBack={() => setShowSummary(false)} />
+  }
 
   return (
-    <main className="min-h-screen bg-neutral-950 px-6 py-16 text-neutral-50">
-      <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl shadow-black/20 backdrop-blur">
-        <span className="text-sm uppercase tracking-[0.3em] text-emerald-300">
-          Tally Web
-        </span>
-        <h1 className="text-4xl font-semibold text-balance">
-          Base de `types` e `utils` portada do React Native
-        </h1>
-        <p className="text-base leading-7 text-neutral-300">
-          Estrutura inicial pronta em `src/types` e `src/utils` para seguirmos
-          com a migração para web.
-        </p>
-        <p className="text-sm text-neutral-400">
-          Hoje: {weekday}, {day} de {monthName} de {year}
-        </p>
+    <main className="h-screen overflow-hidden bg-slate-100 text-slate-900">
+      <div className="mx-auto flex h-full w-full max-w-3xl flex-col px-4 py-6">
+        <Header />
+
+        <button
+          className="mb-4 rounded-2xl bg-emerald-700 py-4 text-base font-semibold text-white transition hover:bg-emerald-800"
+          onClick={() => setSheetVisible(true)}
+          type="button"
+        >
+          + Novo item
+        </button>
+
+        <NewItemBottomSheet
+          onClose={() => setSheetVisible(false)}
+          visible={sheetVisible}
+        />
+
+        <section className="min-h-0 flex-1 overflow-hidden">
+          {products.length === 0 ? (
+            <div className="flex min-h-64 items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white/70 px-6 text-center text-sm text-slate-400">
+              Adicione seu primeiro item para comecar o fechamento do dia.
+            </div>
+          ) : (
+            <div className="h-full space-y-2 overflow-y-auto pr-1">
+              {products.map((product) => (
+                <ProductCard key={product.name} product={product} />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <button
+          className={`mt-4 rounded-2xl border border-slate-300 bg-black py-4 text-base font-semibold text-white transition ${
+            noProducts ? 'cursor-not-allowed opacity-40' : 'hover:bg-slate-900'
+          }`}
+          disabled={noProducts}
+          onClick={() => setCloseDayVisible(true)}
+          type="button"
+        >
+          Fechar dia
+        </button>
+
+        <CloseMarketModal
+          onClose={() => setCloseDayVisible(false)}
+          onConfirm={handleCloseDay}
+          visible={closeDayVisible}
+        />
       </div>
     </main>
   )

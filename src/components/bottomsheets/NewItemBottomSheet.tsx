@@ -41,7 +41,11 @@ export function NewItemBottomSheet({ visible, onClose }: Props) {
   if (!visible) return null
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end bg-black/40" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4"
+      role="dialog"
+      aria-modal="true"
+    >
       <button
         aria-label="Fechar formulário de novo item"
         className="absolute inset-0 cursor-default"
@@ -49,7 +53,7 @@ export function NewItemBottomSheet({ visible, onClose }: Props) {
         type="button"
       />
 
-      <div className="relative z-10 w-full rounded-t-4xl border border-white/10 bg-white px-4 pt-5 pb-10 shadow-2xl shadow-black/20 sm:mx-auto sm:max-w-xl">
+      <div className="relative z-10 w-full max-w-xl rounded-[2rem] border border-white/10 bg-white px-4 pt-5 pb-10 shadow-2xl shadow-black/20">
         <div className="mx-auto mb-6 h-1 w-10 rounded-full bg-slate-300" />
 
         <h2 className="mb-5 text-xl font-bold text-slate-800">Novo item</h2>
