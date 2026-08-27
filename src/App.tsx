@@ -22,10 +22,8 @@ function App() {
     setShowSummary(true)
   }
 
-  if (showSummary) {
-    return <Summary onBack={() => setShowSummary(false)} />
-  }
-
+  if (showSummary) return <Summary onBack={() => setShowSummary(false)} />
+  
   return (
     <main className="h-screen overflow-hidden bg-slate-100 text-slate-900">
       <div className="mx-auto flex h-full w-full max-w-3xl flex-col px-4 py-6">
