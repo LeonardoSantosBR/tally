@@ -91,7 +91,7 @@ export function Summary({ onBack }: SummaryProps) {
   return (
     <main className="min-h-screen bg-slate-100">
       <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-4 py-6">
-        <section className="overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-slate-200">
+        <section className="overflow-hidden rounded-4xl bg-white shadow-sm ring-1 ring-slate-200">
           <div className="bg-emerald-700 px-4 py-6 text-center">
             <p className="mb-1 text-xs font-semibold uppercase tracking-[0.3em] text-white">
               Tally

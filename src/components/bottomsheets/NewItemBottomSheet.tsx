@@ -53,7 +53,7 @@ export function NewItemBottomSheet({ visible, onClose }: Props) {
         type="button"
       />
 
-      <div className="relative z-10 w-full max-w-xl rounded-[2rem] border border-white/10 bg-white px-4 pt-5 pb-10 shadow-2xl shadow-black/20">
+      <div className="relative z-10 w-full max-w-xl rounded-4xl border border-white/10 bg-white px-4 pt-5 pb-10 shadow-2xl shadow-black/20">
         <div className="mx-auto mb-6 h-1 w-10 rounded-full bg-slate-300" />
 
         <h2 className="mb-5 text-xl font-bold text-slate-800">Novo item</h2>
