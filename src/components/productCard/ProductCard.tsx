@@ -1,5 +1,4 @@
 import { useState } from 'react'
-
 import { useMoneyEarnedStore } from '../../stores/useMoneyEarnedStore'
 import { useProductsStore } from '../../stores/useProductsStore'
 import type { Products } from '../../types'
@@ -8,6 +7,8 @@ import {
   DeleteProductModal,
   EditProductModal,
 } from '../modals'
+import { FaTrash, FaPen, FaMinusCircle } from "react-icons/fa";
+import { FaCirclePlus } from "react-icons/fa6";
 
 type Props = {
   product: Products
@@ -90,7 +91,7 @@ export function ProductCard({ product }: Props) {
             onClick={() => setDeleteVisible(true)}
             type="button"
           >
-            🗑
+            <FaTrash />
           </button>
           <button
             aria-label={`Editar ${product.name}`}
@@ -98,7 +99,7 @@ export function ProductCard({ product }: Props) {
             onClick={() => setEditVisible(true)}
             type="button"
           >
-            Editar
+            <FaPen />
           </button>
 
           <div className="min-w-0">
@@ -118,7 +119,7 @@ export function ProductCard({ product }: Props) {
                 onClick={handleDecrement}
                 type="button"
               >
-                −
+                <FaMinusCircle />
               </button>
               <span className="min-w-4 text-center text-base text-slate-800">{product.quantity}</span>
               <button
@@ -127,7 +128,7 @@ export function ProductCard({ product }: Props) {
                 onClick={handleIncrement}
                 type="button"
               >
-                +
+                <FaCirclePlus />
               </button>
               <button
                 aria-label={`Adicionar varias unidades de ${product.name}`}
@@ -135,7 +136,7 @@ export function ProductCard({ product }: Props) {
                 onClick={() => setBulkVisible(true)}
                 type="button"
               >
-                +Vários 
+                +vários 
               </button>
             </div>
           </div>
