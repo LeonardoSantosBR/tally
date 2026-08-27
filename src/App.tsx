@@ -23,7 +23,7 @@ function App() {
   }
 
   if (showSummary) return <Summary onBack={() => setShowSummary(false)} />
-  
+
   return (
     <main className="h-screen overflow-hidden bg-slate-100 text-slate-900">
       <div className="mx-auto flex h-full w-full max-w-3xl flex-col px-4 py-6">
@@ -45,7 +45,7 @@ function App() {
         <section className="min-h-0 flex-1 overflow-hidden">
           {products.length === 0 ? (
             <div className="flex min-h-64 items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white/70 px-6 text-center text-sm text-slate-400">
-              Adicione seu primeiro item para comecar o fechamento do dia.
+              Adicione seu primeiro item para começar a contar as vendas.
             </div>
           ) : (
             <div className="h-full space-y-2 overflow-y-auto pr-1">
@@ -57,9 +57,8 @@ function App() {
         </section>
 
         <button
-          className={`mt-4 rounded-2xl border border-slate-300 bg-black py-4 text-base font-semibold text-white transition ${
-            noProducts ? 'cursor-not-allowed opacity-40' : 'hover:bg-slate-900'
-          }`}
+          className={`mt-4 rounded-2xl border border-slate-300 bg-black py-4 text-base font-semibold text-white transition ${noProducts ? 'cursor-not-allowed opacity-40' : 'hover:bg-slate-900'
+            }`}
           disabled={noProducts}
           onClick={() => setCloseDayVisible(true)}
           type="button"
