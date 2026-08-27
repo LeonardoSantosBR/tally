@@ -1,75 +1,18 @@
-# React + TypeScript + Vite
+### <ins>The tally identity</ins>:
+<img width="254" height="254" alt="Image" src="https://github.com/user-attachments/assets/bbc8502f-fd69-4609-b99f-3616af231626" />
+<img width="1536" height="1024" alt="Image" src="https://github.com/user-attachments/assets/16174d08-1ac8-4cfc-8097-5c1b66170e88" />
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+###  <ins>UI designed by Claude Code Design</ins>:
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="357" height="676" alt="Image" src="https://github.com/user-attachments/assets/9be99b29-21ca-4a46-ac51-f16dbebe7f28" /><br/>
+    </td>
+    <td align="center">
+      <img width="328" height="681" alt="Image" src="https://github.com/user-attachments/assets/47502023-894e-4b1e-b498-1303f212590d" /><br/>
+    </td>
+    <td align="center">
+      <img width="323" height="691" alt="Image" src="https://github.com/user-attachments/assets/4536f095-7a0a-4228-84af-a94eb92abb66" /><br/>
+    </td>
+  </tr>
+</table>
