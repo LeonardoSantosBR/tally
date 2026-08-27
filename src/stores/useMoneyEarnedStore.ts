@@ -1,5 +1,4 @@
 import { create } from 'zustand'
-
 import type { MoneyEarnedStore } from '../types'
 
 const toTwoDecimals = (value: number) => Math.round(value * 100) / 100

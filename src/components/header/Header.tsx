@@ -5,7 +5,6 @@ import { getDateInfo } from '../../utils'
 export function Header() {
   const moneyEarned = useMoneyEarnedStore((state) => state.moneyEarned)
   const productsCount = useProductsStore((state) => state.products.length)
-
   const { weekday, day, monthName } = getDateInfo()
   const dateLabel = `${weekday}, ${day} de ${monthName}`
 

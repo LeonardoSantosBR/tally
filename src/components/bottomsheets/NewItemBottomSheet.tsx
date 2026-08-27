@@ -10,7 +10,6 @@ type Props = {
 export function NewItemBottomSheet({ visible, onClose }: Props) {
   const addProduct = useProductsStore((state) => state.addProduct)
   const addMoney = useMoneyEarnedStore((state) => state.addMoney)
-
   const [name, setName] = useState('')
   const [quantity, setQuantity] = useState('0')
   const [price, setPrice] = useState('')

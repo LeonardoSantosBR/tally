@@ -1,5 +1,4 @@
 import { useState } from 'react'
-
 import { useMoneyEarnedStore, useProductsStore } from './stores'
 import { buildSummaryMessage, getDateInfo } from './utils'
 
@@ -13,7 +12,6 @@ export function Summary({ onBack }: SummaryProps) {
   const moneyEarned = useMoneyEarnedStore((state) => state.moneyEarned)
   const resetMoneyEarned = useMoneyEarnedStore((state) => state.resetMoneyEarned)
   const [shareFeedback, setShareFeedback] = useState<string | null>(null)
-
   const { weekday, day, monthName, year } = getDateInfo()
   const dateLabel = `${weekday}, ${day} de ${monthName} de ${year}`
 

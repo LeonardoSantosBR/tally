@@ -1,5 +1,4 @@
 import { create } from 'zustand'
-
 import type { ProductsStore } from '../types'
 
 export const useProductsStore = create<ProductsStore>((set) => ({
