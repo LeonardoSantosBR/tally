@@ -1,11 +1,4 @@
-export type DateInfo = {
-  day: string
-  month: string
-  year: number
-  monthName: string
-  weekday: string
-  dateCompleted: string
-}
+import type { DateInfo } from "../types"
 
 export function getDateInfo(): DateInfo {
   const date = new Date()

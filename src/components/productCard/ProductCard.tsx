@@ -18,7 +18,6 @@ export function ProductCard({ product }: Props) {
   const updateProduct = useProductsStore((state) => state.updateProduct)
   const removeProduct = useProductsStore((state) => state.removeProduct)
   const addMoney = useMoneyEarnedStore((state) => state.addMoney)
-
   const [bulkVisible, setBulkVisible] = useState(false)
   const [bulkQty, setBulkQty] = useState('')
   const [editVisible, setEditVisible] = useState(false)
