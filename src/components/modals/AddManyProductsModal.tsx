@@ -7,7 +7,7 @@ type Props = {
   handleBulkAdd: () => void
 }
 
-export function AddManyQuantityModal({
+export function AddManyProductsModal({
   bulkVisible,
   setBulkVisible,
   productName,

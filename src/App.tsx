@@ -2,8 +2,8 @@ import { useState } from 'react'
 import {
   CloseMarketModal,
   Header,
-  NewItemBottomSheet,
   ProductCard,
+  AddProductModal
 } from './components'
 import { useProductsStore } from './stores'
 import { Summary } from './summary'
@@ -36,7 +36,7 @@ function App() {
           + Novo item
         </button>
 
-        <NewItemBottomSheet
+        <AddProductModal
           onClose={() => setSheetVisible(false)}
           visible={sheetVisible}
         />

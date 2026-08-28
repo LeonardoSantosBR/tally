@@ -44,7 +44,7 @@ export function EditProductModal({ visible, onClose, product, onSave }: Props) {
       />
 
       <div className="relative z-10 w-full max-w-md rounded-3xl bg-white p-5 shadow-2xl">
-        <h2 className="mb-4 text-base font-bold text-slate-800">Editar produto</h2>
+        <h2 className="mb-4 text-base font-bold text-slate-800">Editar Produto</h2>
 
         <label className="mb-3 block">
           <span className="mb-1 block text-sm text-emerald-700">Nome</span>
@@ -71,7 +71,7 @@ export function EditProductModal({ visible, onClose, product, onSave }: Props) {
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-sm text-emerald-700">Preco unitario</span>
+            <span className="mb-1 block text-sm text-emerald-700">Preço unitário</span>
             <input
               className="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-base text-slate-800 outline-none transition focus:border-emerald-500"
               inputMode="decimal"

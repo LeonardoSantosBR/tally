@@ -7,7 +7,7 @@ type Props = {
   onClose: () => void
 }
 
-export function NewItemBottomSheet({ visible, onClose }: Props) {
+export function AddProductModal({ visible, onClose }: Props) {
   const addProduct = useProductsStore((state) => state.addProduct)
   const addMoney = useMoneyEarnedStore((state) => state.addMoney)
   const [name, setName] = useState('')
@@ -55,7 +55,7 @@ export function NewItemBottomSheet({ visible, onClose }: Props) {
       <div className="relative z-10 w-full max-w-xl rounded-4xl border border-white/10 bg-white px-4 pt-5 pb-10 shadow-2xl shadow-black/20">
         <div className="mx-auto mb-6 h-1 w-10 rounded-full bg-slate-300" />
 
-        <h2 className="mb-5 text-xl font-bold text-slate-800">Novo item</h2>
+        <h2 className="mb-5 text-xl font-bold text-slate-800">Novo Item</h2>
 
         <label className="mb-4 block">
           <span className="mb-1 block text-sm text-emerald-700">Nome</span>
@@ -82,7 +82,7 @@ export function NewItemBottomSheet({ visible, onClose }: Props) {
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-sm text-emerald-700">Preco unitario</span>
+            <span className="mb-1 block text-sm text-emerald-700">Preço unitário</span>
             <input
               className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-base text-slate-800 outline-none transition focus:border-emerald-500"
               inputMode="decimal"

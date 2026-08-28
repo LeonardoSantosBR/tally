@@ -1,4 +1,5 @@
-export * from './AddManyQuantityModal'
+export * from './AddManyProductsModal'
 export * from './CloseMarketModal'
 export * from './DeleteProductModal'
 export * from './EditProductModal'
+export * from './AddProductModal'

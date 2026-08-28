@@ -3,7 +3,7 @@ import { useMoneyEarnedStore } from '../../stores/useMoneyEarnedStore'
 import { useProductsStore } from '../../stores/useProductsStore'
 import type { Products } from '../../types'
 import {
-  AddManyQuantityModal,
+  AddManyProductsModal,
   DeleteProductModal,
   EditProductModal,
 } from '../modals'
@@ -161,7 +161,7 @@ export function ProductCard({ product }: Props) {
         visible={deleteVisible}
       />
 
-      <AddManyQuantityModal
+      <AddManyProductsModal
         bulkQty={bulkQty}
         bulkVisible={bulkVisible}
         handleBulkAdd={handleBulkAdd}
