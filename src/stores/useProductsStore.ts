@@ -1,19 +1,77 @@
 import { create } from 'zustand'
-import type { ProductsStore } from '../types'
+import type { Products, ProductsStore } from '../types'
+import { useMoneyEarnedStore } from './useMoneyEarnedStore'
 
-export const useProductsStore = create<ProductsStore>((set) => ({
+const totalOf = (product: Products) => product.price * product.quantity
+const addMoney = (value: number) => useMoneyEarnedStore.getState().addMoney(value)
+
+export const useProductsStore = create<ProductsStore>((set, get) => ({
   products: [],
-  addProduct: (product) =>
-    set((state) => ({ products: [...state.products, product] })),
-  removeProduct: (name) =>
+
+  addProduct: (product) => {
+    set((state) => ({ products: [...state.products, product] }))
+    addMoney(totalOf(product))
+  },
+
+  removeProduct: (name) => {
+    const product = get().products.find((item) => item.name === name)
+
+    if (!product) return
+
     set((state) => ({
-      products: state.products.filter((product) => product.name !== name),
-    })),
-  updateProduct: (name, updates) =>
+      products: state.products.filter((item) => item.name !== name),
+    }))
+    addMoney(-totalOf(product))
+  },
+
+  incrementProduct: (name, amount = 1) => {
+    const product = get().products.find((item) => item.name === name)
+
+    if (!product || amount <= 0) return
+
     set((state) => ({
-      products: state.products.map((product) =>
-        product.name === name ? { ...product, ...updates } : product,
+      products: state.products.map((item) =>
+        item.name === name
+          ? { ...item, quantity: item.quantity + amount }
+          : item,
       ),
-    })),
+    }))
+    addMoney(product.price * amount)
+  },
+
+  decrementProduct: (name, amount = 1) => {
+    const product = get().products.find((item) => item.name === name)
+
+    if (!product) return
+
+    const removed = Math.min(product.quantity, amount)
+
+    if (removed <= 0) return
+
+    set((state) => ({
+      products: state.products.map((item) =>
+        item.name === name
+          ? { ...item, quantity: item.quantity - removed }
+          : item,
+      ),
+    }))
+    addMoney(-(product.price * removed))
+  },
+
+  editProduct: (name, updates) => {
+    const product = get().products.find((item) => item.name === name)
+
+    if (!product) return
+
+    const updated = { ...product, ...updates }
+
+    set((state) => ({
+      products: state.products.map((item) =>
+        item.name === name ? updated : item,
+      ),
+    }))
+    addMoney(totalOf(updated) - totalOf(product))
+  },
+
   clearProducts: () => set({ products: [] }),
 }))

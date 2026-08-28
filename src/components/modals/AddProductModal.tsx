@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useMoneyEarnedStore } from '../../stores/useMoneyEarnedStore'
 import { useProductsStore } from '../../stores/useProductsStore'
 
 type Props = {
@@ -9,7 +8,6 @@ type Props = {
 
 export function AddProductModal({ visible, onClose }: Props) {
   const addProduct = useProductsStore((state) => state.addProduct)
-  const addMoney = useMoneyEarnedStore((state) => state.addMoney)
   const [name, setName] = useState('')
   const [quantity, setQuantity] = useState('0')
   const [price, setPrice] = useState('')
@@ -27,7 +25,6 @@ export function AddProductModal({ visible, onClose }: Props) {
     if (!name.trim() || Number.isNaN(qty) || qty < 0 || Number.isNaN(unitPrice) || unitPrice <= 0) return
     
     addProduct({ name: name.trim(), quantity: qty, price: unitPrice })
-    addMoney(unitPrice * qty)
     resetForm()
     onClose()
   }

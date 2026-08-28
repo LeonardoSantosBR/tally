@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMoneyEarnedStore, useProductsStore } from './stores'
-import { buildSummaryMessage, getDateInfo } from './utils'
+import { buildSummaryMessage, formatBRL, getDateInfo } from './utils'
 
 type SummaryProps = {
   onBack: () => void
@@ -20,10 +20,7 @@ export function Summary({ onBack }: SummaryProps) {
     0,
   )
 
-  const formattedTotal = moneyEarned.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  })
+  const formattedTotal = formatBRL(moneyEarned)
 
   const handleClose = () => {
     clearProducts()
@@ -81,18 +78,8 @@ export function Summary({ onBack }: SummaryProps) {
               </p>
             ) : (
               products.map((product, index) => {
-                const lineTotal = (product.price * product.quantity).toLocaleString(
-                  'pt-BR',
-                  {
-                    style: 'currency',
-                    currency: 'BRL',
-                  },
-                )
-
-                const unitPrice = product.price.toLocaleString('pt-BR', {
-                  style: 'currency',
-                  currency: 'BRL',
-                })
+                const lineTotal = formatBRL(product.price * product.quantity)
+                const unitPrice = formatBRL(product.price)
 
                 return (
                   <div key={product.name}>

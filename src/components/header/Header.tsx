@@ -1,6 +1,6 @@
 import { useMoneyEarnedStore } from '../../stores/useMoneyEarnedStore'
 import { useProductsStore } from '../../stores/useProductsStore'
-import { getDateInfo } from '../../utils'
+import { formatBRL, getDateInfo } from '../../utils'
 
 export function Header() {
   const moneyEarned = useMoneyEarnedStore((state) => state.moneyEarned)
@@ -8,10 +8,7 @@ export function Header() {
   const { weekday, day, monthName } = getDateInfo()
   const dateLabel = `${weekday}, ${day} de ${monthName}`
 
-  const formattedMoney = moneyEarned.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  })
+  const formattedMoney = formatBRL(moneyEarned)
 
   const itemsLabel = `${productsCount} ${productsCount === 1 ? 'item' : 'itens'}`
 

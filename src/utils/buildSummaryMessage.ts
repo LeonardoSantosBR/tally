@@ -1,4 +1,5 @@
 import type { Products } from "../types";
+import { formatBRL } from "./formatBRL";
 
 export function buildSummaryMessage(
   dateLabel: string,
@@ -8,13 +9,7 @@ export function buildSummaryMessage(
 ) {
   const lines = products
     .map((product) => {
-      const lineTotal = (product.price * product.quantity).toLocaleString(
-        "pt-BR",
-        {
-          style: "currency",
-          currency: "BRL",
-        }
-      );
+      const lineTotal = formatBRL(product.price * product.quantity);
 
       return `• ${product.name}  ${product.quantity}x  ${lineTotal}`;
     })

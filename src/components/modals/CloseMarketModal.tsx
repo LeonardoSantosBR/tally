@@ -1,5 +1,6 @@
 import { useMoneyEarnedStore } from '../../stores/useMoneyEarnedStore'
 import { useProductsStore } from '../../stores/useProductsStore'
+import { formatBRL } from '../../utils'
 
 type Props = {
   visible: boolean
@@ -12,10 +13,7 @@ export function CloseMarketModal({ visible, onClose, onConfirm }: Props) {
   const products = useProductsStore((state) => state.products)
   const totalItems = products.reduce((accumulator, product) => accumulator + product.quantity, 0)
 
-  const formattedTotal = moneyEarned.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  })
+  const formattedTotal = formatBRL(moneyEarned)
 
   const itemsLabel = `${totalItems} ${totalItems === 1 ? 'item vendido' : 'itens vendidos'}`
 

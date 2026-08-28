@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useMoneyEarnedStore } from '../../stores/useMoneyEarnedStore'
 import { useProductsStore } from '../../stores/useProductsStore'
 import type { Products } from '../../types'
+import { formatBRL } from '../../utils'
 import {
   AddManyProductsModal,
   DeleteProductModal,
@@ -15,51 +15,23 @@ type Props = {
 }
 
 export function ProductCard({ product }: Props) {
-  const updateProduct = useProductsStore((state) => state.updateProduct)
+  const incrementProduct = useProductsStore((state) => state.incrementProduct)
+  const decrementProduct = useProductsStore((state) => state.decrementProduct)
+  const editProduct = useProductsStore((state) => state.editProduct)
   const removeProduct = useProductsStore((state) => state.removeProduct)
-  const addMoney = useMoneyEarnedStore((state) => state.addMoney)
   const [bulkVisible, setBulkVisible] = useState(false)
   const [bulkQty, setBulkQty] = useState('')
   const [editVisible, setEditVisible] = useState(false)
   const [deleteVisible, setDeleteVisible] = useState(false)
 
-  const total = product.price * product.quantity
-
-  const formattedPrice = product.price.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  })
-
-  const formattedTotal = total.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  })
-
-  const handleIncrement = () => {
-    updateProduct(product.name, { quantity: product.quantity + 1 })
-    addMoney(product.price)
-  }
-
-  const handleDecrement = () => {
-    if (product.quantity <= 0) {
-      return
-    }
-
-    updateProduct(product.name, { quantity: product.quantity - 1 })
-    addMoney(-product.price)
-  }
-
-  const handleRemove = () => {
-    addMoney(-(product.price * product.quantity))
-    removeProduct(product.name)
-  }
+  const formattedPrice = formatBRL(product.price)
+  const formattedTotal = formatBRL(product.price * product.quantity)
 
   const handleBulkAdd = () => {
     const qty = Number.parseInt(bulkQty, 10)
 
     if (!Number.isNaN(qty) && qty > 0) {
-      updateProduct(product.name, { quantity: product.quantity + qty })
-      addMoney(product.price * qty)
+      incrementProduct(product.name, qty)
     }
 
     setBulkQty('')
@@ -67,11 +39,7 @@ export function ProductCard({ product }: Props) {
   }
 
   const handleEditSave = (newName: string, newQty: number, newPrice: number) => {
-    const oldTotal = product.price * product.quantity
-    const newTotal = newPrice * newQty
-
-    addMoney(newTotal - oldTotal)
-    updateProduct(product.name, {
+    editProduct(product.name, {
       name: newName,
       quantity: newQty,
       price: newPrice,
@@ -115,7 +83,7 @@ export function ProductCard({ product }: Props) {
                 aria-label={`Diminuir quantidade de ${product.name}`}
                 className="text-xl text-red-500 transition enabled:hover:text-red-600 disabled:text-slate-300"
                 disabled={!canDecrement}
-                onClick={handleDecrement}
+                onClick={() => decrementProduct(product.name)}
                 type="button"
               >
                 <FaMinusCircle />
@@ -124,7 +92,7 @@ export function ProductCard({ product }: Props) {
               <button
                 aria-label={`Aumentar quantidade de ${product.name}`}
                 className="text-xl text-emerald-600 transition hover:text-emerald-700"
-                onClick={handleIncrement}
+                onClick={() => incrementProduct(product.name)}
                 type="button"
               >
                 <FaCirclePlus />
@@ -154,7 +122,7 @@ export function ProductCard({ product }: Props) {
       <DeleteProductModal
         onClose={() => setDeleteVisible(false)}
         onConfirm={() => {
-          handleRemove()
+          removeProduct(product.name)
           setDeleteVisible(false)
         }}
         productName={product.name}
