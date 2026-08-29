@@ -1,3 +1,5 @@
+import { FaTrash } from "react-icons/fa";
+
 type Props = {
   visible: boolean
   productName: string
@@ -25,7 +27,7 @@ export function DeleteProductModal({
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center rounded-3xl bg-white p-6 text-center shadow-2xl">
         <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-2xl text-red-500">
-          🗑
+          <FaTrash />
         </div>
 
         <h2 className="mb-1 text-lg font-bold text-slate-800">Remover produto?</h2>
