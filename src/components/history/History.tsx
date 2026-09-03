@@ -24,6 +24,7 @@ export function History({ onBack }: Props) {
 
   useEffect(() => {
     fetchClosures()
+    // So no mount: as trocas de filtro chamam fetchClosures direto nos selects.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -48,10 +49,8 @@ export function History({ onBack }: Props) {
     if (details[id]) return
 
     setLoadingDetailId(id)
-
     try {
       const closure = await getClosure(id)
-
       setDetails((current) => ({ ...current, [id]: closure }))
     } catch(er) {
       console.log(er)
