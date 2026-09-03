@@ -7,7 +7,10 @@ tempo real e, ao fechar o dia, o resultado é gravado e passa a aparecer no hist
 <img width="1589" height="920" alt="image" src="https://github.com/user-attachments/assets/df0822a8-1a97-40f4-a6f1-b62f096be53f" />
 <img width="969" height="390" alt="image" src="https://github.com/user-attachments/assets/144b98d5-1c02-4dc7-8ac9-6b64c65f4a83" />
 
-Pensado para uso em feira/balcão: interface grande, poucos toques, tudo em português.
+</br>
+</br>
+
+*Pensado para uso em feira/balcão: interface grande, poucos toques, tudo em português.*
 
 ## Como funciona
 
