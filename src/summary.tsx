@@ -4,9 +4,10 @@ import { buildSummaryMessage, formatBRL, getDateInfo } from './utils'
 
 type SummaryProps = {
   onBack: () => void
+  responsibles: string
 }
 
-export function Summary({ onBack }: SummaryProps) {
+export function Summary({ onBack, responsibles }: SummaryProps) {
   const products = useProductsStore((state) => state.products)
   const clearProducts = useProductsStore((state) => state.clearProducts)
   const moneyEarned = useMoneyEarnedStore((state) => state.moneyEarned)
@@ -34,6 +35,7 @@ export function Summary({ onBack }: SummaryProps) {
       formattedTotal,
       totalItems,
       products,
+      responsibles,
     )
 
     try {
@@ -63,6 +65,7 @@ export function Summary({ onBack }: SummaryProps) {
             </p>
             <h1 className="text-lg font-bold text-white">Resumo do dia</h1>
             <p className="mt-1 text-sm text-emerald-200">{dateLabel}</p>
+            <p className="mt-1 text-sm text-emerald-200">Responsavel: {responsibles}</p>
           </div>
 
           <div className="-mt-1 flex justify-between px-2">

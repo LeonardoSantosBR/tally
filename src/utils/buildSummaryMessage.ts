@@ -5,7 +5,8 @@ export function buildSummaryMessage(
   dateLabel: string,
   formattedTotal: string,
   totalItems: number,
-  products: Products[]
+  products: Products[],
+  responsibles?: string
 ) {
   const lines = products
     .map((product) => {
@@ -18,6 +19,7 @@ export function buildSummaryMessage(
   return [
     "Tally - Resumo do dia",
     dateLabel,
+    ...(responsibles ? [`Responsavel: ${responsibles}`] : []),
     "",
     lines,
     "",
