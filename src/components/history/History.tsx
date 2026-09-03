@@ -24,6 +24,7 @@ export function History({ onBack }: Props) {
 
   useEffect(() => {
     fetchClosures()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleYearChange = (value: string) => {
