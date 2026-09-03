@@ -27,16 +27,34 @@ def health(_request):
 
 class ClosureListCreate(APIView):
     def get(self, request):
+        params = request.query_params
+
         try:
-            limit = min(int(request.query_params.get("limit", 50)), 200)
-            skip = max(int(request.query_params.get("skip", 0)), 0)
+            limit = min(int(params.get("limit", 50)), 200)
+            skip = max(int(params.get("skip", 0)), 0)
+            year = int(params["year"]) if "year" in params else None
+            month = int(params["month"]) if "month" in params else None
         except ValueError:
             return Response(
-                {"detail": "Parâmetros 'limit'/'skip' devem ser números."},
+                {"detail": "Parâmetros 'limit'/'skip'/'year'/'month' devem ser números."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        return Response(repository.list_closures(limit=limit, skip=skip))
+        if month is not None and not 1 <= month <= 12:
+            return Response(
+                {"detail": "'month' deve estar entre 1 e 12."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if month is not None and year is None:
+            return Response(
+                {"detail": "'month' exige 'year'."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        return Response(
+            repository.list_closures(limit=limit, skip=skip, year=year, month=month)
+        )
 
     def post(self, request):
         serializer = ClosureCreateSerializer(data=request.data)

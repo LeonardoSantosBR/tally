@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { FaArrowLeft } from 'react-icons/fa6'
+import { FaArrowLeft, FaChevronDown } from 'react-icons/fa6'
+import { MONTH_OPTIONS, YEAR_OPTIONS } from './filterOptions'
 import { getClosure } from '../../services'
 import { useClosuresStore } from '../../stores'
 import type { Closure } from '../../types'
@@ -15,6 +16,7 @@ export function History({ onBack }: Props) {
   const status = useClosuresStore((state) => state.status)
   const error = useClosuresStore((state) => state.error)
   const fetchClosures = useClosuresStore((state) => state.fetchClosures)
+  const filter = useClosuresStore((state) => state.filter)
 
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [details, setDetails] = useState<Record<string, Closure>>({})
@@ -22,7 +24,18 @@ export function History({ onBack }: Props) {
 
   useEffect(() => {
     fetchClosures()
-  }, [fetchClosures])
+  }, [])
+
+  const handleYearChange = (value: string) => {
+    fetchClosures(value ? { year: Number(value) } : {})
+  }
+
+  const handleMonthChange = (value: string) => {
+    fetchClosures({
+      year: filter.year,
+      month: value ? Number(value) : undefined,
+    })
+  }
 
   const handleToggle = async (id: string) => {
     if (expandedId === id) {
@@ -54,7 +67,7 @@ export function History({ onBack }: Props) {
         <header className="mb-4 flex items-center gap-3 px-1">
           <button
             aria-label="Voltar"
-            className="rounded-full p-2 text-slate-500 transition hover:bg-slate-200"
+            className="self-start rounded-full p-2 text-slate-500 transition hover:bg-slate-200"
             onClick={onBack}
             type="button"
           >
@@ -72,6 +85,50 @@ export function History({ onBack }: Props) {
             ) : null}
           </div>
         </header>
+
+
+        <div className="mb-4 flex gap-2 px-1">
+          <div className="relative flex-1">
+            <select
+              aria-label="Filtrar por ano"
+              className="w-full appearance-none rounded-2xl border border-slate-300 bg-white py-2.5 pl-4 pr-10 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-600"
+              onChange={(event) => handleYearChange(event.target.value)}
+              value={filter.year ?? ''}
+            >
+              <option value="">Todos os anos</option>
+              {YEAR_OPTIONS.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
+            <FaChevronDown
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+              size={12}
+            />
+          </div>
+
+          <div className="relative flex-1">
+            <select
+              aria-label="Filtrar por mes"
+              className="peer w-full appearance-none rounded-2xl border border-slate-300 bg-white py-2.5 pl-4 pr-10 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-600 disabled:cursor-not-allowed disabled:opacity-40"
+              disabled={filter.year === undefined}
+              onChange={(event) => handleMonthChange(event.target.value)}
+              value={filter.month ?? ''}
+            >
+              <option value="">Todos os meses</option>
+              {MONTH_OPTIONS.map((month) => (
+                <option key={month.value} value={month.value}>
+                  {month.label}
+                </option>
+              ))}
+            </select>
+            <FaChevronDown
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 peer-disabled:opacity-40"
+              size={12}
+            />
+          </div>
+        </div>
 
         <section className="min-h-0 flex-1 overflow-y-auto pr-1">
           {status === 'loading' ? (
@@ -93,7 +150,9 @@ export function History({ onBack }: Props) {
             </div>
           ) : closures.length === 0 ? (
             <div className="flex min-h-64 items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white/70 px-6 text-center text-sm text-slate-400">
-              Nenhum dia fechado ainda.
+              {filter.year
+                ? 'Nenhum dia fechado nesse periodo.'
+                : 'Nenhum dia fechado ainda.'}
             </div>
           ) : (
             <div className="space-y-2">

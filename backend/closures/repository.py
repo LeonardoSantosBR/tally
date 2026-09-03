@@ -58,17 +58,36 @@ def create_closure(data: dict) -> dict:
     return _serialize(doc, with_products=True)
 
 
-def list_closures(limit: int = 50, skip: int = 0) -> dict:
+def list_closures(
+    limit: int = 50,
+    skip: int = 0,
+    year: int | None = None,
+    month: int | None = None,
+) -> dict:
+    # `date` e string ISO (YYYY-MM-DD), entao um range lexicografico filtra
+    # ano/mes sem regex e ainda aproveita o indice de `date`.
+    query: dict = {}
+
+    if year is not None:
+        if month is not None:
+            start = f"{year:04d}-{month:02d}"
+            end = f"{year + 1:04d}-01" if month == 12 else f"{year:04d}-{month + 1:02d}"
+        else:
+            start = f"{year:04d}-01"
+            end = f"{year + 1:04d}-01"
+
+        query["date"] = {"$gte": start, "$lt": end}
+
     collection = get_collection()
     cursor = (
-        collection.find({}, {"products": 0})
+        collection.find(query, {"products": 0})
         .sort([("date", DESCENDING), ("closedAt", DESCENDING)])
         .skip(skip)
         .limit(limit)
     )
     items = [_serialize(doc, with_products=False) for doc in cursor]
 
-    return {"count": collection.count_documents({}), "results": items}
+    return {"count": collection.count_documents(query), "results": items}
 
 
 def get_closure(closure_id: str) -> dict | None:

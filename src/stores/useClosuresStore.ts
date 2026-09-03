@@ -6,17 +6,20 @@ import type { ClosuresStore } from '../types'
 const messageOf = (error: unknown) =>
   error instanceof ApiError ? error.message : 'Algo deu errado. Tente de novo.'
 
-export const useClosuresStore = create<ClosuresStore>((set) => ({
+export const useClosuresStore = create<ClosuresStore>((set, get) => ({
   closures: [],
   status: 'idle',
   error: null,
   saving: false,
+  filter: {},
 
-  fetchClosures: async () => {
-    set({ status: 'loading', error: null })
+  fetchClosures: async (filter) => {
+    const applied = filter ?? get().filter
+
+    set({ status: 'loading', error: null, filter: applied })
 
     try {
-      const { results } = await listClosures()
+      const { results } = await listClosures(applied)
 
       set({ closures: results, status: 'success' })
     } catch (error) {

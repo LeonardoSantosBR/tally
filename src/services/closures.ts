@@ -1,12 +1,20 @@
 import type {
   Closure,
+  ClosureFilter,
   ClosureListResponse,
   ClosurePayload,
 } from '../types'
 import { request } from './api'
 
-export function listClosures(limit = 50, skip = 0) {
-  return request<ClosureListResponse>(`/closures/?limit=${limit}&skip=${skip}`)
+export function listClosures(filter: ClosureFilter = {}, limit = 50, skip = 0) {
+  const params = new URLSearchParams({ limit: String(limit), skip: String(skip) })
+
+  if (filter.year !== undefined) {
+    params.set('year', String(filter.year))
+    if (filter.month !== undefined) params.set('month', String(filter.month))
+  }
+
+  return request<ClosureListResponse>(`/closures/?${params}`)
 }
 
 export function getClosure(id: string) {
