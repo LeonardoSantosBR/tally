@@ -1,65 +1,63 @@
-import { useEffect, useState } from 'react'
-import { FaArrowLeft, FaChevronDown } from 'react-icons/fa6'
-import { MONTH_OPTIONS, YEAR_OPTIONS } from './filterOptions'
-import { getClosure } from '../../services'
-import { useClosuresStore } from '../../stores'
-import type { Closure } from '../../types'
-import { formatBRL } from '../../utils'
-import { HistoryDayCard } from './HistoryDayCard'
+/* eslint-disable react-hooks/exhaustive-deps */
+import { useEffect, useState } from "react";
+import { FaArrowLeft, FaChevronDown } from "react-icons/fa6";
+import { getClosure } from "../../services";
+import { useClosuresStore } from "../../stores";
+import type { ClosureProps, HistoryProps } from "../../types";
+import { formatCurrency } from "../../utils";
+import { HistoryDayCard } from "./HistoryDayCard";
+import { MONTH_OPTIONS, YEAR_OPTIONS } from "../../constants";
 
-type Props = {
-  onBack: () => void
-}
+export function History({ onBack }: HistoryProps) {
+  const closures = useClosuresStore((state) => state.closures);
+  const status = useClosuresStore((state) => state.status);
+  const error = useClosuresStore((state) => state.error);
+  const fetchClosures = useClosuresStore((state) => state.fetchClosures);
+  const filter = useClosuresStore((state) => state.filter);
 
-export function History({ onBack }: Props) {
-  const closures = useClosuresStore((state) => state.closures)
-  const status = useClosuresStore((state) => state.status)
-  const error = useClosuresStore((state) => state.error)
-  const fetchClosures = useClosuresStore((state) => state.fetchClosures)
-  const filter = useClosuresStore((state) => state.filter)
-
-  const [expandedId, setExpandedId] = useState<string | null>(null)
-  const [details, setDetails] = useState<Record<string, Closure>>({})
-  const [loadingDetailId, setLoadingDetailId] = useState<string | null>(null)
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [details, setDetails] = useState<Record<string, ClosureProps>>({});
+  const [loadingDetailId, setLoadingDetailId] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchClosures()
-    // So no mount: as trocas de filtro chamam fetchClosures direto nos selects.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    fetchClosures();
+  }, []);
 
   const handleYearChange = (value: string) => {
-    fetchClosures(value ? { year: Number(value) } : {})
-  }
+    fetchClosures(value ? { year: Number(value) } : {});
+  };
 
   const handleMonthChange = (value: string) => {
     fetchClosures({
       year: filter.year,
       month: value ? Number(value) : undefined,
-    })
-  }
+    });
+  };
 
   const handleToggle = async (id: string) => {
     if (expandedId === id) {
-      setExpandedId(null)
-      return
+      setExpandedId(null);
+      return;
     }
 
-    setExpandedId(id)
-    if (details[id]) return
+    setExpandedId(id);
+    if (details[id]) return;
 
-    setLoadingDetailId(id)
+    setLoadingDetailId(id);
     try {
-      const closure = await getClosure(id)
-      setDetails((current) => ({ ...current, [id]: closure }))
-    } catch(er) {
-      console.log(er)
+      const closure = await getClosure(id);
+      setDetails((current) => ({ ...current, [id]: closure }));
+    } catch (er) {
+      console.log(er);
     } finally {
-      setLoadingDetailId(null)
+      setLoadingDetailId(null);
     }
-  }
+  };
 
-  const total = closures.reduce((accumulator, item) => accumulator + item.total, 0)
+  const total = closures.reduce(
+    (accumulator: number, item: ClosureProps) => accumulator + item.total,
+    0
+  );
 
   return (
     <main className="h-screen overflow-hidden bg-slate-100 text-slate-900">
@@ -78,14 +76,13 @@ export function History({ onBack }: Props) {
             <h1 className="text-2xl font-bold text-slate-800">Histórico</h1>
             {closures.length > 0 ? (
               <p className="text-sm text-slate-400">
-                {closures.length}{' '}
-                {closures.length === 1 ? 'dia fechado' : 'dias fechados'} ·{' '}
-                {formatBRL(total)}
+                {closures.length}{" "}
+                {closures.length === 1 ? "dia fechado" : "dias fechados"} ·{" "}
+                {formatCurrency(total)}
               </p>
             ) : null}
           </div>
         </header>
-
 
         <div className="mb-4 flex gap-2 px-1">
           <div className="relative flex-1">
@@ -93,7 +90,7 @@ export function History({ onBack }: Props) {
               aria-label="Filtrar por ano"
               className="w-full appearance-none rounded-2xl border border-slate-300 bg-white py-2.5 pl-4 pr-10 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-600"
               onChange={(event) => handleYearChange(event.target.value)}
-              value={filter.year ?? ''}
+              value={filter.year ?? ""}
             >
               <option value="">Todos os anos</option>
               {YEAR_OPTIONS.map((year) => (
@@ -114,7 +111,7 @@ export function History({ onBack }: Props) {
               className="peer w-full appearance-none rounded-2xl border border-slate-300 bg-white py-2.5 pl-4 pr-10 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-600 disabled:cursor-not-allowed disabled:opacity-40"
               disabled={filter.year === undefined}
               onChange={(event) => handleMonthChange(event.target.value)}
-              value={filter.month ?? ''}
+              value={filter.month ?? ""}
             >
               <option value="">Todos os meses</option>
               {MONTH_OPTIONS.map((month) => (
@@ -131,13 +128,16 @@ export function History({ onBack }: Props) {
         </div>
 
         <section className="min-h-0 flex-1 overflow-y-auto pr-1">
-          {status === 'loading' ? (
+          {status === "loading" ? (
             <div className="space-y-2">
               {Array.from({ length: 3 }).map((_, index) => (
-                <div key={index} className="h-20 animate-pulse rounded-3xl bg-white" />
+                <div
+                  key={index}
+                  className="h-20 animate-pulse rounded-3xl bg-white"
+                />
               ))}
             </div>
-          ) : status === 'error' ? (
+          ) : status === "error" ? (
             <div className="flex min-h-64 flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-slate-300 bg-white/70 px-6 text-center">
               <p className="text-sm text-slate-500">{error}</p>
               <button
@@ -151,12 +151,12 @@ export function History({ onBack }: Props) {
           ) : closures.length === 0 ? (
             <div className="flex min-h-64 items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white/70 px-6 text-center text-sm text-slate-400">
               {filter.year
-                ? 'Nenhum dia fechado nesse periodo.'
-                : 'Nenhum dia fechado ainda.'}
+                ? "Nenhum dia fechado nesse periodo."
+                : "Nenhum dia fechado ainda."}
             </div>
           ) : (
             <div className="space-y-2">
-              {closures.map((closure) => (
+              {closures.map((closure: ClosureProps) => (
                 <HistoryDayCard
                   closure={closure}
                   detail={details[closure.id] ?? null}
@@ -171,5 +171,5 @@ export function History({ onBack }: Props) {
         </section>
       </div>
     </main>
-  )
+  );
 }

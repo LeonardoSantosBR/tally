@@ -1,23 +1,20 @@
 import { FaTrash } from "react-icons/fa";
-
-type Props = {
-  visible: boolean
-  productName: string
-  onClose: () => void
-  onConfirm: () => void
-}
+import type { deleteProductModalProps } from "../../types";
 
 export function DeleteProductModal({
   visible,
   productName,
   onClose,
   onConfirm,
-}: Props) {
-
-  if (!visible) return null
+}: deleteProductModalProps) {
+  if (!visible) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6"
+      role="dialog"
+      aria-modal="true"
+    >
       <button
         aria-label="Fechar modal de remocao"
         className="absolute inset-0 cursor-default"
@@ -30,8 +27,12 @@ export function DeleteProductModal({
           <FaTrash />
         </div>
 
-        <h2 className="mb-1 text-lg font-bold text-slate-800">Remover produto?</h2>
-        <p className="mb-6 text-sm text-slate-400">{productName} sera removido da lista.</p>
+        <h2 className="mb-1 text-lg font-bold text-slate-800">
+          Remover produto?
+        </h2>
+        <p className="mb-6 text-sm text-slate-400">
+          {productName} sera removido da lista.
+        </p>
 
         <div className="flex w-full gap-3">
           <button
@@ -51,5 +52,5 @@ export function DeleteProductModal({
         </div>
       </div>
     </div>
-  )
+  );
 }

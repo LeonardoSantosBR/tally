@@ -1,41 +1,50 @@
 /* eslint-disable react-hooks/set-state-in-effect */
-import { useEffect, useState } from 'react'
-import type { Products } from '../../types'
+import { useEffect, useState } from "react";
+import type { editProductModalProps } from "../../types";
 
-type Props = {
-  visible: boolean
-  onClose: () => void
-  product: Products
-  onSave: (name: string, quantity: number, price: number) => void
-}
-
-export function EditProductModal({ visible, onClose, product, onSave }: Props) {
-  const [name, setName] = useState(product.name)
-  const [quantity, setQuantity] = useState(String(product.quantity))
-  const [price, setPrice] = useState(String(product.price).replace('.', ','))
+export function EditProductModal({
+  visible,
+  onClose,
+  product,
+  onSave,
+}: editProductModalProps) {
+  const [name, setName] = useState(product.name);
+  const [quantity, setQuantity] = useState(String(product.quantity));
+  const [price, setPrice] = useState(String(product.price).replace(".", ","));
 
   useEffect(() => {
     if (visible) {
-      setName(product.name)
-      setQuantity(String(product.quantity))
-      setPrice(String(product.price).replace('.', ','))
+      setName(product.name);
+      setQuantity(String(product.quantity));
+      setPrice(String(product.price).replace(".", ","));
     }
-  }, [product, visible])
+  }, [product, visible]);
 
   const handleSave = () => {
-    const qty = Number.parseInt(quantity, 10)
-    const unitPrice = Number.parseFloat(price.replace(',', '.'))
+    const qty = Number.parseInt(quantity, 10);
+    const unitPrice = Number.parseFloat(price.replace(",", "."));
 
-    if (!name.trim() || Number.isNaN(qty) || qty < 0 || Number.isNaN(unitPrice) || unitPrice <= 0) return
+    if (
+      !name.trim() ||
+      Number.isNaN(qty) ||
+      qty < 0 ||
+      Number.isNaN(unitPrice) ||
+      unitPrice <= 0
+    )
+      return;
 
-    onSave(name.trim(), qty, unitPrice)
-    onClose()
-  }
+    onSave(name.trim(), qty, unitPrice);
+    onClose();
+  };
 
-  if (!visible) return null
+  if (!visible) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6"
+      role="dialog"
+      aria-modal="true"
+    >
       <button
         aria-label="Fechar modal de edicao"
         className="absolute inset-0 cursor-default"
@@ -44,7 +53,9 @@ export function EditProductModal({ visible, onClose, product, onSave }: Props) {
       />
 
       <div className="relative z-10 w-full max-w-md rounded-3xl bg-white p-5 shadow-2xl">
-        <h2 className="mb-4 text-base font-bold text-slate-800">Editar Produto</h2>
+        <h2 className="mb-4 text-base font-bold text-slate-800">
+          Editar Produto
+        </h2>
 
         <label className="mb-3 block">
           <span className="mb-1 block text-sm text-emerald-700">Nome</span>
@@ -59,7 +70,9 @@ export function EditProductModal({ visible, onClose, product, onSave }: Props) {
 
         <div className="mb-4 grid gap-3 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-1 block text-sm text-emerald-700">Quantidade</span>
+            <span className="mb-1 block text-sm text-emerald-700">
+              Quantidade
+            </span>
             <input
               className="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-base text-slate-800 outline-none transition focus:border-emerald-500"
               inputMode="numeric"
@@ -71,14 +84,16 @@ export function EditProductModal({ visible, onClose, product, onSave }: Props) {
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-sm text-emerald-700">Preço unitário</span>
+            <span className="mb-1 block text-sm text-emerald-700">
+              Preço unitário
+            </span>
             <input
               className="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3 text-base text-slate-800 outline-none transition focus:border-emerald-500"
               inputMode="decimal"
               onChange={(event) => setPrice(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  handleSave()
+                if (event.key === "Enter") {
+                  handleSave();
                 }
               }}
               placeholder="0,00"
@@ -106,5 +121,5 @@ export function EditProductModal({ visible, onClose, product, onSave }: Props) {
         </div>
       </div>
     </div>
-  )
+  );
 }

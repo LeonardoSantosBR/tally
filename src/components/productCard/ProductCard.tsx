@@ -1,52 +1,52 @@
-import { useState } from 'react'
-import { useProductsStore } from '../../stores/useProductsStore'
-import type { Products } from '../../types'
-import { formatBRL } from '../../utils'
+import { useState } from "react";
+import { useProductsStore } from "../../stores/useProductsStore";
+import type { ProductCardProps } from "../../types";
+import { formatCurrency } from "../../utils";
 import {
   AddManyProductsModal,
   DeleteProductModal,
   EditProductModal,
-} from '../modals'
+} from "../modals";
 import { FaTrash, FaPen, FaMinusCircle } from "react-icons/fa";
 import { FaCirclePlus } from "react-icons/fa6";
 
-type Props = {
-  product: Products
-}
+export function ProductCard({ product }: ProductCardProps) {
+  const incrementProduct = useProductsStore((state) => state.incrementProduct);
+  const decrementProduct = useProductsStore((state) => state.decrementProduct);
+  const editProduct = useProductsStore((state) => state.editProduct);
+  const removeProduct = useProductsStore((state) => state.removeProduct);
+  const [bulkVisible, setBulkVisible] = useState(false);
+  const [bulkQty, setBulkQty] = useState("");
+  const [editVisible, setEditVisible] = useState(false);
+  const [deleteVisible, setDeleteVisible] = useState(false);
 
-export function ProductCard({ product }: Props) {
-  const incrementProduct = useProductsStore((state) => state.incrementProduct)
-  const decrementProduct = useProductsStore((state) => state.decrementProduct)
-  const editProduct = useProductsStore((state) => state.editProduct)
-  const removeProduct = useProductsStore((state) => state.removeProduct)
-  const [bulkVisible, setBulkVisible] = useState(false)
-  const [bulkQty, setBulkQty] = useState('')
-  const [editVisible, setEditVisible] = useState(false)
-  const [deleteVisible, setDeleteVisible] = useState(false)
-
-  const formattedPrice = formatBRL(product.price)
-  const formattedTotal = formatBRL(product.price * product.quantity)
+  const formattedPrice = formatCurrency(product.price);
+  const formattedTotal = formatCurrency(product.price * product.quantity);
 
   const handleBulkAdd = () => {
-    const qty = Number.parseInt(bulkQty, 10)
+    const qty = Number.parseInt(bulkQty, 10);
 
     if (!Number.isNaN(qty) && qty > 0) {
-      incrementProduct(product.name, qty)
+      incrementProduct(product.name, qty);
     }
 
-    setBulkQty('')
-    setBulkVisible(false)
-  }
+    setBulkQty("");
+    setBulkVisible(false);
+  };
 
-  const handleEditSave = (newName: string, newQty: number, newPrice: number) => {
+  const handleEditSave = (
+    newName: string,
+    newQty: number,
+    newPrice: number
+  ) => {
     editProduct(product.name, {
       name: newName,
       quantity: newQty,
       price: newPrice,
-    })
-  }
+    });
+  };
 
-  const canDecrement = product.quantity > 0
+  const canDecrement = product.quantity > 0;
 
   return (
     <>
@@ -70,14 +70,18 @@ export function ProductCard({ product }: Props) {
           </button>
 
           <div className="min-w-0">
-            <h3 className="truncate text-base font-semibold text-slate-800">{product.name}</h3>
+            <h3 className="truncate text-base font-semibold text-slate-800">
+              {product.name}
+            </h3>
             <p className="text-sm text-slate-400">{formattedPrice} cada</p>
           </div>
         </div>
 
         <div className="ml-4 flex items-end gap-1 text-right">
           <div>
-            <p className="text-base font-semibold text-slate-800">{formattedTotal}</p>
+            <p className="text-base font-semibold text-slate-800">
+              {formattedTotal}
+            </p>
             <div className="mt-1 flex items-center justify-end gap-3">
               <button
                 aria-label={`Diminuir quantidade de ${product.name}`}
@@ -88,7 +92,9 @@ export function ProductCard({ product }: Props) {
               >
                 <FaMinusCircle />
               </button>
-              <span className="min-w-4 text-center text-base text-slate-800">{product.quantity}</span>
+              <span className="min-w-4 text-center text-base text-slate-800">
+                {product.quantity}
+              </span>
               <button
                 aria-label={`Aumentar quantidade de ${product.name}`}
                 className="text-xl text-emerald-600 transition hover:text-emerald-700"
@@ -103,7 +109,7 @@ export function ProductCard({ product }: Props) {
                 onClick={() => setBulkVisible(true)}
                 type="button"
               >
-                +vários 
+                +vários
               </button>
             </div>
           </div>
@@ -122,8 +128,8 @@ export function ProductCard({ product }: Props) {
       <DeleteProductModal
         onClose={() => setDeleteVisible(false)}
         onConfirm={() => {
-          removeProduct(product.name)
-          setDeleteVisible(false)
+          removeProduct(product.name);
+          setDeleteVisible(false);
         }}
         productName={product.name}
         visible={deleteVisible}
@@ -138,5 +144,5 @@ export function ProductCard({ product }: Props) {
         setBulkVisible={setBulkVisible}
       />
     </>
-  )
+  );
 }

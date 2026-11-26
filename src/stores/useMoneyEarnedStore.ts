@@ -1,9 +1,9 @@
 import { create } from 'zustand'
-import type { MoneyEarnedStore } from '../types'
+import type { MoneyEarnedStoreProps } from '../types'
 
 const toTwoDecimals = (value: number) => Math.round(value * 100) / 100
 
-export const useMoneyEarnedStore = create<MoneyEarnedStore>((set) => ({
+export const useMoneyEarnedStore = create<MoneyEarnedStoreProps>((set) => ({
   moneyEarned: 0,
   setMoneyEarned: (value) => set({ moneyEarned: toTwoDecimals(value) }),
   addMoney: (value) =>

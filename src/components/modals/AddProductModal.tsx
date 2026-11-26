@@ -1,40 +1,43 @@
-import { useState } from 'react'
-import { useProductsStore } from '../../stores/useProductsStore'
+import { useState } from "react";
+import { useProductsStore } from "../../stores/useProductsStore";
+import type { addProductModalProps } from "../../types";
 
-type Props = {
-  visible: boolean
-  onClose: () => void
-}
-
-export function AddProductModal({ visible, onClose }: Props) {
-  const addProduct = useProductsStore((state) => state.addProduct)
-  const [name, setName] = useState('')
-  const [quantity, setQuantity] = useState('0')
-  const [price, setPrice] = useState('')
+export function AddProductModal({ visible, onClose }: addProductModalProps) {
+  const addProduct = useProductsStore((state) => state.addProduct);
+  const [name, setName] = useState("");
+  const [quantity, setQuantity] = useState("0");
+  const [price, setPrice] = useState("");
 
   const resetForm = () => {
-    setName('')
-    setQuantity('0')
-    setPrice('')
-  }
+    setName("");
+    setQuantity("0");
+    setPrice("");
+  };
 
   const handleAdd = () => {
-    const qty = Number.parseInt(quantity, 10)
-    const unitPrice = Number.parseFloat(price.replace(',', '.'))
+    const qty = Number.parseInt(quantity, 10);
+    const unitPrice = Number.parseFloat(price.replace(",", "."));
 
-    if (!name.trim() || Number.isNaN(qty) || qty < 0 || Number.isNaN(unitPrice) || unitPrice <= 0) return
-    
-    addProduct({ name: name.trim(), quantity: qty, price: unitPrice })
-    resetForm()
-    onClose()
-  }
+    if (
+      !name.trim() ||
+      Number.isNaN(qty) ||
+      qty < 0 ||
+      Number.isNaN(unitPrice) ||
+      unitPrice <= 0
+    )
+      return;
+
+    addProduct({ name: name.trim(), quantity: qty, price: unitPrice });
+    resetForm();
+    onClose();
+  };
 
   const handleClose = () => {
-    resetForm()
-    onClose()
-  }
+    resetForm();
+    onClose();
+  };
 
-  if (!visible) return null
+  if (!visible) return null;
 
   return (
     <div
@@ -67,7 +70,9 @@ export function AddProductModal({ visible, onClose }: Props) {
 
         <div className="mb-6 grid gap-3 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-1 block text-sm text-emerald-700">Quantidade</span>
+            <span className="mb-1 block text-sm text-emerald-700">
+              Quantidade
+            </span>
             <input
               className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-base text-slate-800 outline-none transition focus:border-emerald-500"
               inputMode="numeric"
@@ -79,14 +84,16 @@ export function AddProductModal({ visible, onClose }: Props) {
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-sm text-emerald-700">Preço unitário</span>
+            <span className="mb-1 block text-sm text-emerald-700">
+              Preço unitário
+            </span>
             <input
               className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-base text-slate-800 outline-none transition focus:border-emerald-500"
               inputMode="decimal"
               onChange={(event) => setPrice(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  handleAdd()
+                if (event.key === "Enter") {
+                  handleAdd();
                 }
               }}
               placeholder="0,00"
@@ -105,5 +112,5 @@ export function AddProductModal({ visible, onClose }: Props) {
         </button>
       </div>
     </div>
-  )
+  );
 }

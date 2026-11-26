@@ -1,26 +1,35 @@
-import { useMoneyEarnedStore } from '../../stores/useMoneyEarnedStore'
-import { useProductsStore } from '../../stores/useProductsStore'
-import { formatBRL } from '../../utils'
+import { useMoneyEarnedStore } from "../../stores/useMoneyEarnedStore";
+import { useProductsStore } from "../../stores/useProductsStore";
+import type { closeMarketModalProps, ProductProps } from "../../types";
+import { formatCurrency } from "../../utils";
 
-type Props = {
-  visible: boolean
-  onClose: () => void
-  onConfirm: () => void
-}
+export function CloseMarketModal({
+  visible,
+  onClose,
+  onConfirm,
+}: closeMarketModalProps) {
+  const moneyEarned = useMoneyEarnedStore((state) => state.moneyEarned);
+  const products = useProductsStore((state) => state.products);
+  const totalItems = products.reduce(
+    (accumulator: number, product: ProductProps) =>
+      accumulator + product.quantity,
+    0
+  );
 
-export function CloseMarketModal({ visible, onClose, onConfirm }: Props) {
-  const moneyEarned = useMoneyEarnedStore((state) => state.moneyEarned)
-  const products = useProductsStore((state) => state.products)
-  const totalItems = products.reduce((accumulator, product) => accumulator + product.quantity, 0)
+  const formattedTotal = formatCurrency(moneyEarned);
 
-  const formattedTotal = formatBRL(moneyEarned)
+  const itemsLabel = `${totalItems} ${
+    totalItems === 1 ? "item vendido" : "itens vendidos"
+  }`;
 
-  const itemsLabel = `${totalItems} ${totalItems === 1 ? 'item vendido' : 'itens vendidos'}`
-
-  if (!visible) return null
+  if (!visible) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6"
+      role="dialog"
+      aria-modal="true"
+    >
       <button
         aria-label="Fechar modal de fechamento de caixa"
         className="absolute inset-0 cursor-default"
@@ -33,8 +42,12 @@ export function CloseMarketModal({ visible, onClose, onConfirm }: Props) {
           ✓
         </div>
 
-        <h2 className="mb-3 text-xl font-bold text-slate-800">Fechar o caixa?</h2>
-        <p className="text-base font-semibold text-emerald-600">Total do dia: {formattedTotal}</p>
+        <h2 className="mb-3 text-xl font-bold text-slate-800">
+          Fechar o caixa?
+        </h2>
+        <p className="text-base font-semibold text-emerald-600">
+          Total do dia: {formattedTotal}
+        </p>
         <p className="mt-1 mb-6 text-sm text-slate-400">{itemsLabel}</p>
 
         <div className="flex w-full gap-3">
@@ -55,5 +68,5 @@ export function CloseMarketModal({ visible, onClose, onConfirm }: Props) {
         </div>
       </div>
     </div>
-  )
+  );
 }

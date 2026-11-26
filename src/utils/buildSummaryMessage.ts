@@ -1,16 +1,16 @@
-import type { Products } from "../types";
-import { formatBRL } from "./formatBRL";
+import type { ProductProps } from "../types";
+import { formatBrl } from "./formatCurrency";
 
 export function buildSummaryMessage(
   dateLabel: string,
   formattedTotal: string,
   totalItems: number,
-  products: Products[],
+  products: ProductProps[],
   responsibles?: string
 ) {
   const lines = products
     .map((product) => {
-      const lineTotal = formatBRL(product.price * product.quantity);
+      const lineTotal = formatBrl(product.price * product.quantity);
 
       return `• ${product.name}  ${product.quantity}x  ${lineTotal}`;
     })

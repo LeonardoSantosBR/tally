@@ -1,33 +1,32 @@
-import { useState } from 'react'
-import { useMoneyEarnedStore, useProductsStore } from './stores'
-import { buildSummaryMessage, formatBRL, getDateInfo } from './utils'
-
-type SummaryProps = {
-  onBack: () => void
-  responsibles: string
-}
+import { useState } from "react";
+import { useMoneyEarnedStore, useProductsStore } from "./stores";
+import { buildSummaryMessage, formatCurrency, getDateInfo } from "./utils";
+import type { ProductProps, SummaryProps } from "./types";
 
 export function Summary({ onBack, responsibles }: SummaryProps) {
-  const products = useProductsStore((state) => state.products)
-  const clearProducts = useProductsStore((state) => state.clearProducts)
-  const moneyEarned = useMoneyEarnedStore((state) => state.moneyEarned)
-  const resetMoneyEarned = useMoneyEarnedStore((state) => state.resetMoneyEarned)
-  const [shareFeedback, setShareFeedback] = useState<string | null>(null)
-  const { weekday, day, monthName, year } = getDateInfo()
-  const dateLabel = `${weekday}, ${day} de ${monthName} de ${year}`
+  const products = useProductsStore((state) => state.products);
+  const clearProducts = useProductsStore((state) => state.clearProducts);
+  const moneyEarned = useMoneyEarnedStore((state) => state.moneyEarned);
+  const resetMoneyEarned = useMoneyEarnedStore(
+    (state) => state.resetMoneyEarned
+  );
+  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+  const { weekday, day, monthName, year } = getDateInfo();
+  const dateLabel = `${weekday}, ${day} de ${monthName} de ${year}`;
 
   const totalItems = products.reduce(
-    (accumulator, product) => accumulator + product.quantity,
-    0,
-  )
+    (accumulator: number, product: ProductProps) =>
+      accumulator + product.quantity,
+    0
+  );
 
-  const formattedTotal = formatBRL(moneyEarned)
+  const formattedTotal = formatCurrency(moneyEarned);
 
   const handleClose = () => {
-    clearProducts()
-    resetMoneyEarned()
-    onBack()
-  }
+    clearProducts();
+    resetMoneyEarned();
+    onBack();
+  };
 
   const handleShare = async () => {
     const message = buildSummaryMessage(
@@ -35,25 +34,25 @@ export function Summary({ onBack, responsibles }: SummaryProps) {
       formattedTotal,
       totalItems,
       products,
-      responsibles,
-    )
+      responsibles
+    );
 
     try {
       if (navigator.share) {
         await navigator.share({
-          title: 'Tally - Resumo do dia',
+          title: "Tally - Resumo do dia",
           text: message,
-        })
-        setShareFeedback(null)
-        return
+        });
+        setShareFeedback(null);
+        return;
       }
 
-      await navigator.clipboard.writeText(message)
-      setShareFeedback('Resumo copiado para a area de transferencia.')
+      await navigator.clipboard.writeText(message);
+      setShareFeedback("Resumo copiado para a area de transferencia.");
     } catch {
-      setShareFeedback('Nao foi possivel compartilhar o resumo agora.')
+      setShareFeedback("Nao foi possivel compartilhar o resumo agora.");
     }
-  }
+  };
 
   return (
     <main className="min-h-screen bg-slate-100">
@@ -65,7 +64,9 @@ export function Summary({ onBack, responsibles }: SummaryProps) {
             </p>
             <h1 className="text-lg font-bold text-white">Resumo do dia</h1>
             <p className="mt-1 text-sm text-emerald-200">{dateLabel}</p>
-            <p className="mt-1 text-sm text-emerald-200">Responsavel: {responsibles}</p>
+            <p className="mt-1 text-sm text-emerald-200">
+              Responsavel: {responsibles}
+            </p>
           </div>
 
           <div className="-mt-1 flex justify-between px-2">
@@ -80,9 +81,11 @@ export function Summary({ onBack, responsibles }: SummaryProps) {
                 Nenhum produto registrado.
               </p>
             ) : (
-              products.map((product, index) => {
-                const lineTotal = formatBRL(product.price * product.quantity)
-                const unitPrice = formatBRL(product.price)
+              products.map((product: ProductProps, index: number) => {
+                const lineTotal = formatCurrency(
+                  product.price * product.quantity
+                );
+                const unitPrice = formatCurrency(product.price);
 
                 return (
                   <div key={product.name}>
@@ -91,11 +94,15 @@ export function Summary({ onBack, responsibles }: SummaryProps) {
                         <p className="text-base font-semibold text-slate-800">
                           {product.name}
                         </p>
-                        <p className="text-xs text-slate-400">{unitPrice} cada</p>
+                        <p className="text-xs text-slate-400">
+                          {unitPrice} cada
+                        </p>
                       </div>
                       <div className="text-right">
                         <p className="font-bold text-slate-800">{lineTotal}</p>
-                        <p className="text-xs text-slate-400">{product.quantity}x</p>
+                        <p className="text-xs text-slate-400">
+                          {product.quantity}x
+                        </p>
                       </div>
                     </div>
 
@@ -103,14 +110,15 @@ export function Summary({ onBack, responsibles }: SummaryProps) {
                       <div className="border-b border-dashed border-slate-200" />
                     ) : null}
                   </div>
-                )
+                );
               })
             )}
 
             <div className="mt-2 border-t-2 border-slate-200 pt-4">
               <div className="flex items-center justify-between">
                 <p className="text-sm text-slate-500">
-                  {totalItems} {totalItems === 1 ? 'item vendido' : 'itens vendidos'}
+                  {totalItems}{" "}
+                  {totalItems === 1 ? "item vendido" : "itens vendidos"}
                 </p>
                 <div className="text-right">
                   <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
@@ -131,7 +139,9 @@ export function Summary({ onBack, responsibles }: SummaryProps) {
           </div>
 
           <div className="pb-5 text-center">
-            <p className="text-xs tracking-[0.3em] text-slate-300">* * * OBRIGADO * * *</p>
+            <p className="text-xs tracking-[0.3em] text-slate-300">
+              * * * OBRIGADO * * *
+            </p>
           </div>
         </section>
 
@@ -161,10 +171,12 @@ export function Summary({ onBack, responsibles }: SummaryProps) {
           </button>
 
           {shareFeedback ? (
-            <p className="text-center text-sm text-slate-500">{shareFeedback}</p>
+            <p className="text-center text-sm text-slate-500">
+              {shareFeedback}
+            </p>
           ) : null}
         </div>
       </div>
     </main>
-  )
+  );
 }

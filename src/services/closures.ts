@@ -1,12 +1,12 @@
 import type {
-  Closure,
-  ClosureFilter,
-  ClosureListResponse,
-  ClosurePayload,
+  ClosureProps,
+  ClosureFilterProps,
+  ClosureListResponseProps,
+  ClosurePayloadProps,
 } from '../types'
 import { request } from './api'
 
-export function listClosures(filter: ClosureFilter = {}, limit = 50, skip = 0) {
+export function listClosures(filter: ClosureFilterProps = {}, limit = 50, skip = 0) {
   const params = new URLSearchParams({ limit: String(limit), skip: String(skip) })
 
   if (filter.year !== undefined) {
@@ -14,15 +14,15 @@ export function listClosures(filter: ClosureFilter = {}, limit = 50, skip = 0) {
     if (filter.month !== undefined) params.set('month', String(filter.month))
   }
 
-  return request<ClosureListResponse>(`/closures/?${params}`)
+  return request<ClosureListResponseProps>(`/closures/?${params}`)
 }
 
 export function getClosure(id: string) {
-  return request<Closure>(`/closures/${id}/`)
+  return request<ClosureProps>(`/closures/${id}/`)
 }
 
-export function createClosure(payload: ClosurePayload) {
-  return request<Closure>('/closures/', { method: 'POST', body: payload })
+export function createClosure(payload: ClosurePayloadProps) {
+  return request<ClosureProps>('/closures/', { method: 'POST', body: payload })
 }
 
 export function deleteClosure(id: string) {

@@ -1,25 +1,24 @@
-import { useState } from 'react'
-import { useClosuresStore } from '../../stores'
+import { useState } from "react";
+import { useClosuresStore } from "../../stores";
+import type { responsiblesModalProps } from "../../types";
 
-type Props = {
-  onBack: () => void
-  onConfirm: (responsibles: string) => void
-}
+export function ResponsiblesModal({
+  onBack,
+  onConfirm,
+}: responsiblesModalProps) {
+  const saving = useClosuresStore((state) => state.saving);
+  const error = useClosuresStore((state) => state.error);
+  const [value, setValue] = useState("");
 
-export function ResponsiblesModal({ onBack, onConfirm }: Props) {
-  const saving = useClosuresStore((state) => state.saving)
-  const error = useClosuresStore((state) => state.error)
-  const [value, setValue] = useState("")
-
-  const trimmed = value.trim()
-  const canSubmit = trimmed.length >= 2 && !saving
+  const trimmed = value.trim();
+  const canSubmit = trimmed.length >= 2 && !saving;
 
   const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault()
+    event.preventDefault();
 
-    if (!canSubmit) return
-    onConfirm(trimmed)
-  }
+    if (!canSubmit) return;
+    onConfirm(trimmed);
+  };
 
   return (
     <div
@@ -72,10 +71,10 @@ export function ResponsiblesModal({ onBack, onConfirm }: Props) {
             disabled={!canSubmit}
             type="submit"
           >
-            {saving ? 'Salvando...' : 'Confirmar'}
+            {saving ? "Salvando..." : "Confirmar"}
           </button>
         </div>
       </form>
     </div>
-  )
+  );
 }

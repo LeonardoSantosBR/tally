@@ -1,77 +1,79 @@
-import { create } from 'zustand'
-import type { Products, ProductsStore } from '../types'
-import { useMoneyEarnedStore } from './useMoneyEarnedStore'
+import { create } from "zustand";
+import type { ProductProps, ProductStoreProps } from "../types";
+import { useMoneyEarnedStore } from "./useMoneyEarnedStore";
 
-const totalOf = (product: Products) => product.price * product.quantity
-const addMoney = (value: number) => useMoneyEarnedStore.getState().addMoney(value)
+const totalOf = (product: ProductProps) => product.price * product.quantity;
 
-export const useProductsStore = create<ProductsStore>((set, get) => ({
+const addMoney = (value: number) =>
+  useMoneyEarnedStore.getState().addMoney(value);
+
+export const useProductsStore = create<ProductStoreProps>((set, get) => ({
   products: [],
 
   addProduct: (product) => {
-    set((state) => ({ products: [...state.products, product] }))
-    addMoney(totalOf(product))
+    set((state) => ({ products: [...state.products, product] }));
+    addMoney(totalOf(product));
   },
 
   removeProduct: (name) => {
-    const product = get().products.find((item) => item.name === name)
+    const product = get().products.find((item) => item.name === name);
 
-    if (!product) return
+    if (!product) return;
 
     set((state) => ({
       products: state.products.filter((item) => item.name !== name),
-    }))
-    addMoney(-totalOf(product))
+    }));
+    addMoney(-totalOf(product));
   },
 
   incrementProduct: (name, amount = 1) => {
-    const product = get().products.find((item) => item.name === name)
+    const product = get().products.find((item) => item.name === name);
 
-    if (!product || amount <= 0) return
+    if (!product || amount <= 0) return;
 
     set((state) => ({
       products: state.products.map((item) =>
         item.name === name
           ? { ...item, quantity: item.quantity + amount }
-          : item,
+          : item
       ),
-    }))
-    addMoney(product.price * amount)
+    }));
+    addMoney(product.price * amount);
   },
 
   decrementProduct: (name, amount = 1) => {
-    const product = get().products.find((item) => item.name === name)
+    const product = get().products.find((item) => item.name === name);
 
-    if (!product) return
+    if (!product) return;
 
-    const removed = Math.min(product.quantity, amount)
+    const removed = Math.min(product.quantity, amount);
 
-    if (removed <= 0) return
+    if (removed <= 0) return;
 
     set((state) => ({
       products: state.products.map((item) =>
         item.name === name
           ? { ...item, quantity: item.quantity - removed }
-          : item,
+          : item
       ),
-    }))
-    addMoney(-(product.price * removed))
+    }));
+    addMoney(-(product.price * removed));
   },
 
   editProduct: (name, updates) => {
-    const product = get().products.find((item) => item.name === name)
+    const product = get().products.find((item) => item.name === name);
 
-    if (!product) return
+    if (!product) return;
 
-    const updated = { ...product, ...updates }
+    const updated = { ...product, ...updates };
 
     set((state) => ({
       products: state.products.map((item) =>
-        item.name === name ? updated : item,
+        item.name === name ? updated : item
       ),
-    }))
-    addMoney(totalOf(updated) - totalOf(product))
+    }));
+    addMoney(totalOf(updated) - totalOf(product));
   },
 
   clearProducts: () => set({ products: [] }),
-}))
+}));
