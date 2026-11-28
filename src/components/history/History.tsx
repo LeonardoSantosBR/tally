@@ -55,7 +55,7 @@ export function History({ onBack }: HistoryProps) {
   };
 
   const total = closures.reduce(
-    (accumulator: number, item: ClosureProps) => accumulator + item.total,
+    (accumulator, item) => accumulator + item.total,
     0
   );
 
@@ -156,7 +156,7 @@ export function History({ onBack }: HistoryProps) {
             </div>
           ) : (
             <div className="space-y-2">
-              {closures.map((closure: ClosureProps) => (
+              {closures.map((closure) => (
                 <HistoryDayCard
                   closure={closure}
                   detail={details[closure.id] ?? null}
